@@ -1,0 +1,244 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Cloud Engineer dark editorial palette */
+    --background: 222 47% 5%;
+    --foreground: 210 20% 92%;
+
+    --card: 222 40% 8%;
+    --card-foreground: 210 20% 92%;
+
+    --popover: 222 47% 6%;
+    --popover-foreground: 210 20% 92%;
+
+    --primary: 22 100% 55%;
+    --primary-foreground: 222 47% 5%;
+    --primary-glow: 28 100% 62%;
+
+    --secondary: 217 60% 20%;
+    --secondary-foreground: 210 20% 95%;
+
+    --muted: 222 30% 12%;
+    --muted-foreground: 215 16% 60%;
+
+    --accent: 217 80% 35%;
+    --accent-foreground: 210 20% 98%;
+
+    --destructive: 0 70% 50%;
+    --destructive-foreground: 210 20% 98%;
+
+    --border: 217 30% 18%;
+    --input: 217 30% 18%;
+    --ring: 22 100% 55%;
+
+    --radius: 0.75rem;
+
+    /* Cloud-specific tokens */
+    --navy-deep: 222 50% 4%;
+    --navy-mid: 218 45% 10%;
+    --navy-soft: 217 38% 16%;
+    --orange-neon: 22 100% 55%;
+    --orange-soft: 28 100% 65%;
+    --glass-border: 210 30% 80%;
+
+    --gradient-hero: radial-gradient(ellipse at top, hsl(217 60% 18% / 0.6), transparent 60%), linear-gradient(180deg, hsl(222 50% 4%), hsl(222 50% 6%));
+    --gradient-orange: linear-gradient(135deg, hsl(22 100% 55%), hsl(15 100% 50%));
+    --gradient-navy: linear-gradient(135deg, hsl(217 60% 18%), hsl(222 50% 8%));
+    --gradient-text: linear-gradient(135deg, hsl(210 20% 98%), hsl(22 100% 70%));
+
+    --shadow-glow: 0 0 40px hsl(22 100% 55% / 0.35), 0 0 80px hsl(22 100% 55% / 0.15);
+    --shadow-glow-soft: 0 0 24px hsl(22 100% 55% / 0.25);
+    --shadow-glass: 0 8px 32px hsl(222 50% 2% / 0.6), inset 0 1px 0 hsl(210 30% 80% / 0.06);
+    --shadow-elev: 0 20px 60px -20px hsl(222 50% 2% / 0.8);
+
+    --transition-smooth: cubic-bezier(0.22, 1, 0.36, 1);
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'Inter', system-ui, sans-serif;
+    font-feature-settings: 'ss01', 'cv11';
+    background-image:
+      radial-gradient(circle at 15% 10%, hsl(217 60% 18% / 0.4), transparent 40%),
+      radial-gradient(circle at 85% 80%, hsl(22 100% 35% / 0.15), transparent 45%);
+  }
+  ::selection {
+    background: hsl(var(--primary) / 0.3);
+    color: hsl(var(--foreground));
+  }
+}
+
+@layer components {
+  .font-display {
+    font-family: 'Space Grotesk', system-ui, sans-serif;
+    letter-spacing: -0.02em;
+  }
+  .font-mono {
+    font-family: 'JetBrains Mono', monospace;
+  }
+
+  .glass {
+    background: linear-gradient(135deg, hsl(222 40% 12% / 0.55), hsl(222 40% 6% / 0.65));
+    backdrop-filter: blur(18px) saturate(140%);
+    -webkit-backdrop-filter: blur(18px) saturate(140%);
+    border: 1px solid hsl(var(--glass-border) / 0.08);
+    box-shadow: var(--shadow-glass);
+  }
+
+  .glass-strong {
+    background: linear-gradient(135deg, hsl(222 40% 14% / 0.75), hsl(222 40% 7% / 0.8));
+    backdrop-filter: blur(24px) saturate(160%);
+    -webkit-backdrop-filter: blur(24px) saturate(160%);
+    border: 1px solid hsl(var(--glass-border) / 0.1);
+    box-shadow: var(--shadow-glass);
+  }
+
+  .neon-border {
+    position: relative;
+  }
+  .neon-border::before {
+    content: '';
+    position: absolute; inset: -1px;
+    border-radius: inherit;
+    padding: 1px;
+    background: linear-gradient(135deg, hsl(var(--primary) / 0.6), transparent 40%, transparent 60%, hsl(var(--primary) / 0.4));
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+            mask-composite: exclude;
+    pointer-events: none;
+  }
+
+  .grid-overlay {
+    background-image:
+      linear-gradient(hsl(var(--border) / 0.4) 1px, transparent 1px),
+      linear-gradient(90deg, hsl(var(--border) / 0.4) 1px, transparent 1px);
+    background-size: 56px 56px;
+    mask-image: radial-gradient(ellipse at center, black 30%, transparent 75%);
+  }
+
+  .text-gradient {
+    background: var(--gradient-text);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .text-gradient-orange {
+    background: var(--gradient-orange);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .glow-orange {
+    box-shadow: var(--shadow-glow);
+  }
+  .glow-orange-soft {
+    box-shadow: var(--shadow-glow-soft);
+  }
+
+  .magazine-rule {
+    height: 1px;
+    background: linear-gradient(90deg, transparent, hsl(var(--primary) / 0.5), transparent);
+  }
+
+  .data-line {
+    background: linear-gradient(90deg, transparent, hsl(var(--primary) / 0.6), transparent);
+    background-size: 200% 100%;
+    animation: data-flow 3s linear infinite;
+  }
+}
+
+@layer utilities {
+  .ticker-mask {
+    mask-image: linear-gradient(90deg, transparent, black 10%, black 90%, transparent);
+  }
+}
+
+@keyframes float-cloud {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  50% { transform: translate3d(20px, -18px, 0); }
+}
+@keyframes float-cloud-rev {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  50% { transform: translate3d(-25px, 14px, 0); }
+}
+@keyframes data-flow {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+@keyframes pulse-glow {
+  0%, 100% { opacity: 0.6; transform: scale(1); }
+  50% { opacity: 1; transform: scale(1.05); }
+}
+@keyframes particle-rise {
+  0% { transform: translateY(100vh); opacity: 0; }
+  10% { opacity: 1; }
+  90% { opacity: 1; }
+  100% { transform: translateY(-10vh); opacity: 0; }
+}
+@keyframes ticker-scroll {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ===== Welcome intro animations ===== */
+@keyframes intro-ring {
+  0% { transform: scale(0.6); opacity: 0.8; }
+  100% { transform: scale(1.6); opacity: 0; }
+}
+@keyframes intro-scanline {
+  0% { top: 0%; opacity: 0; }
+  10% { opacity: 1; }
+  90% { opacity: 1; }
+  100% { top: 100%; opacity: 0; }
+}
+@keyframes intro-progress {
+  0% { width: 0%; }
+  100% { width: 100%; }
+}
+.intro-ring {
+  animation: intro-ring 1.6s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+.intro-scanline {
+  animation: intro-scanline 2.4s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+.intro-progress {
+  animation: intro-progress 2.4s cubic-bezier(0.65, 0, 0.35, 1) forwards;
+  width: 0%;
+}
+
+/* ===== Smooth scroll improvements =====
+   The previous build paired `background-attachment: fixed` with heavy
+   blurred fixed backdrops, which forces the browser to repaint the entire
+   viewport on every scroll frame. Promote the heavy layers and respect
+   reduced-motion. */
+.scroll-layer {
+  will-change: transform, opacity;
+  transform: translateZ(0);
+  backface-visibility: hidden;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
